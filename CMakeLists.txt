@@ -37,7 +37,10 @@ if(MC_BUILD_TESTS)
     FetchContent_MakeAvailable(googletest)
 
     enable_testing()
-    add_executable(mc_tests tests/test_controller.cpp)
+    add_executable(mc_tests
+        tests/test_controller.cpp
+        tests/test_spsc_queue.cpp
+    )
     target_link_libraries(mc_tests PRIVATE mc GTest::gtest_main)
     include(GoogleTest)
     gtest_discover_tests(mc_tests)
